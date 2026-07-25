@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Skills Catalog"
+version = "1.0.0"
+id = "artifacts/skills-catalog"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18860
+
+[services.development]
+run = "pnpm --filter @workspace/skills-catalog run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/skills-catalog", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/skills-catalog/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18860"
+BASE_PATH = "/"
